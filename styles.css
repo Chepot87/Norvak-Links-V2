@@ -140,10 +140,31 @@ html:lang(es) h1 { font-size: clamp(60px, 5.95vw, 86px); }
 .project:hover { border-color: var(--muted); }
 
 .footer { gap: 12px 24px; flex-wrap: wrap; padding-block: 19px 25px; border-top: 1px solid var(--line); }
-.socials { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 13px; font-weight: 650; }
 .footer a:hover { color: var(--green); }
 .footer .archive { color: var(--muted); font-size: 12px; font-weight: 500; }
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.socials a {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #626963;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+.socials img { flex: none; }
+.socials .arrow { margin-left: auto; color: var(--green); }
+.socials a:is(:hover, :focus-visible, :active) {
+  color: var(--ink);
+  border-color: var(--green);
+  background: #202d24;
+}
 @media (max-width: 1050px) {
   .shell { width: calc(100% - 64px); }
   .stage { gap: 36px; }
@@ -162,8 +183,8 @@ html:lang(es) h1 { font-size: clamp(60px, 5.95vw, 86px); }
   .project h3 { font-size: clamp(28px, 6.7vw, 36px); }
   .project-copy { padding-left: 20px; }
   .work { gap: 12px; }
-  .footer { align-items: flex-start; padding-block: 10px 22px; gap: 0 20px; }
-  .socials { gap: 0 18px; }
+  .footer { align-items: flex-start; padding-block: 16px 22px; gap: 6px 20px; }
+  .socials { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) {
   .shell { width: calc(100% - 32px); }
