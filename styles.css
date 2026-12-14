@@ -199,3 +199,46 @@ html:lang(es) h1 { font-size: clamp(60px, 5.95vw, 86px); }
   .project:is(:hover, :focus-visible) .screen { transform: rotate(-6deg); }
   .audit:is(:hover, :focus-visible) .screen { transform: rotate(5deg); }
 }
+
+/* Norvak appearance: the default palette is intentionally unchanged. */
+:root[data-theme="navy"] {
+  --bg: #0e1726; --surface: #172437; --ink: #edf2f8;
+  --muted: #a6b5c9; --line: #324259; --green: #8eafff; --pink: #b4c9ff;
+  --appearance-button-ink: #0e1726; --appearance-hover: #b4c9ff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #152238;
+  --muted: #55657a; --line: #c7d1df; --green: #305da6; --pink: #6544a2;
+  --appearance-button-ink: #ffffff; --appearance-hover: #244a87;
+  color-scheme: light;
+}
+.appearance-picker {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-width: 0; padding: 3px 5px; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--surface); color: var(--ink);
+}
+.appearance-picker svg { flex: none; width: 16px; height: 16px; }
+.appearance-picker select {
+  appearance: auto; width: auto; min-width: 0; max-width: 87px;
+  min-height: 35px; padding: 0 2px; border: 0; border-radius: 4px;
+  background: var(--surface); color: var(--ink); font: 700 11px/1 Manrope, Arial, sans-serif;
+  cursor: pointer;
+}
+.appearance-picker select:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 400px) {
+  .appearance-picker { gap: 2px; padding-inline: 3px; }
+  .appearance-picker svg { display: none; }
+}
+
+.masthead-inner { gap: 8px; }
+.header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+:root:is([data-theme="navy"], [data-theme="light"]) .button { color: var(--appearance-button-ink); }
+:root:is([data-theme="navy"], [data-theme="light"]) .button:hover { background: var(--appearance-hover); }
+:root:is([data-theme="navy"], [data-theme="light"]) .socials a { border-color: var(--line); }
+:root:is([data-theme="navy"], [data-theme="light"]) .socials a:is(:hover,:focus-visible,:active) { background: var(--surface); border-color: var(--green); }
+:root[data-theme="light"] .project { color: #f5f5f0; }
+@media (max-width: 400px) {
+  .header-controls { gap: 3px; }
+  .masthead-inner { flex-wrap: wrap; padding-block: 8px; }
+}
